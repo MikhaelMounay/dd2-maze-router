@@ -47,24 +47,44 @@ def read_input(file_name):
 
 
 def route_command(file_name):
-    # not implemented yet
-    # just printing to test input parsing
-    width, height, via_cost, blocked_points, nets = read_input(file_name)
-    print("Routing nets from", file_name)
-    print("Grid size:", width, "x", height)
-    print("Via cost:", via_cost)
-    print("Blocked points:", len(blocked_points))
-    print("Nets to route:", len(nets))
-
+    # input parsing
     width, height, via_cost, blocked_points, nets = read_input(file_name)
 
+    # do the routing
     routes, error = route_all_nets(width, height, via_cost, blocked_points, nets)
     if error:
         print(error, file=sys.stderr)
         sys.exit(1)
+
+    # print the results in the format specified
+    for net_name, _pins in nets:
+        branches = routes[net_name]
+
+        print("NET " + net_name)
+
+        for branch in branches:
+            print("BRANCH")
+            for x, y, layer in branch:
+                print(x, y, layer)
+        
+        print("END")
+
+        wirelength, vias = count_wires_and_vias(branches)
+        print("WL", wirelength, "VIAS", vias)
+
+
+def count_wires_and_vias(branches):
+    wirelength = 0
+    vias = 0
+
+    for branch in branches:
+        for i in range(1, len(branch)):
+            if branch[i][2] != branch[i - 1][2]:
+                vias += 1
+            else:
+                wirelength += 1
     
-    # TODO: print the routes with specified format
-    print(routes)
+    return wirelength, vias
 
 
 def main():
