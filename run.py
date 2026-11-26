@@ -1,4 +1,5 @@
 import sys
+from router import route_all_nets
 
 def read_input(file_name):
     width = 0
@@ -54,6 +55,16 @@ def route_command(file_name):
     print("Via cost:", via_cost)
     print("Blocked points:", len(blocked_points))
     print("Nets to route:", len(nets))
+
+    width, height, via_cost, blocked_points, nets = read_input(file_name)
+
+    routes, error = route_all_nets(width, height, via_cost, blocked_points, nets)
+    if error:
+        print(error, file=sys.stderr)
+        sys.exit(1)
+    
+    # TODO: print the routes with specified format
+    print(routes)
 
 
 def main():
