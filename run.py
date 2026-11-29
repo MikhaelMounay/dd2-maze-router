@@ -1,12 +1,13 @@
 import sys
 from router import route_all_nets
 
+
 def read_input(file_name):
     width = 0
     height = 0
     via_cost = 1
     blocked_points = set()
-    nets = []   # list of (net name, list of pins)
+    nets = []  # list of (net name, list of pins)
 
     with open(file_name) as file:
         for line in file:
@@ -29,7 +30,12 @@ def read_input(file_name):
                     layers = [1, 2, 3]
                 else:
                     layers = [int(words[1])]
-                x1, y1, x2, y2 = int(words[2]), int(words[3]), int(words[4]), int(words[5])
+                x1, y1, x2, y2 = (
+                    int(words[2]),
+                    int(words[3]),
+                    int(words[4]),
+                    int(words[5]),
+                )
                 for layer in layers:
                     for x in range(min(x1, x2), max(x1, x2) + 1):
                         for y in range(min(y1, y2), max(y1, y2) + 1):
@@ -40,7 +46,9 @@ def read_input(file_name):
                 numbers = [int(w) for w in words[2:]]
                 pins = []
                 for i in range(0, len(numbers), 2):
-                    pins.append((numbers[i], numbers[i + 1], 1))    # hardcoded: every pin is on M1
+                    pins.append(
+                        (numbers[i], numbers[i + 1], 1)
+                    )  # hardcoded: every pin is on M1
                 nets.append((net_name, pins))
 
     return width, height, via_cost, blocked_points, nets
@@ -66,7 +74,7 @@ def route_command(file_name):
             print("BRANCH")
             for x, y, layer in branch:
                 print(x, y, layer)
-        
+
         print("END")
 
         wirelength, vias = count_wires_and_vias(branches)
@@ -83,7 +91,7 @@ def count_wires_and_vias(branches):
                 vias += 1
             else:
                 wirelength += 1
-    
+
     return wirelength, vias
 
 

@@ -1,5 +1,6 @@
 import heapq
 
+
 def route_all_nets(width, height, via_cost, blocked_points, nets):
     # create the grid and initialize it with blocked points and pins
     # this grid will be used for routing all nets
@@ -9,18 +10,18 @@ def route_all_nets(width, height, via_cost, blocked_points, nets):
     # route nets one by one, updating the grid after each net is routed
     routes = {}
     for net_name, pins in nets:
-            branches = route_net(grid, net_name, pins)
-    
-            if branches is None:
-                error = "could not route net " + net_name
-                return routes, error
-            
-            # add net to grid in order to block the points used by this net for the next nets
-            # Now checkpoint passed, currently adding support for multi-net routing
-            save_net(grid, net_name, branches)
-    
-            routes[net_name] = branches
-    
+        branches = route_net(grid, net_name, pins)
+
+        if branches is None:
+            error = "could not route net " + net_name
+            return routes, error
+
+        # add net to grid in order to block the points used by this net for the next nets
+        # Now checkpoint passed, currently adding support for multi-net routing
+        save_net(grid, net_name, branches)
+
+        routes[net_name] = branches
+
     return routes, None
 
 
@@ -42,7 +43,7 @@ def make_grid(width, height, via_cost, blocked_points, nets):
     for net_name, pins in nets:
         for pin in pins:
             grid["pin_of"][pin] = net_name
-    
+
     return grid
 
 
@@ -52,7 +53,7 @@ def route_net(grid, net_name, pins):
     tree.add(pins[0])
 
     connected_pins = [pins[0]]
-    
+
     branches = []
     for target in pins[1:]:
         # a branch may not pass through a pin of this net that is not connected yet
@@ -92,17 +93,19 @@ def lees_algorithm(grid, net_name, tree, target, pins_to_avoid):
         if point == target:
             break
 
-        for next_point, step_cost in available_moves(grid, point, net_name, pins_to_avoid):
+        for next_point, step_cost in available_moves(
+            grid, point, net_name, pins_to_avoid
+        ):
             new_cost = cost + step_cost
             if next_point not in cost_at or new_cost < cost_at[next_point]:
                 cost_at[next_point] = new_cost
                 heapq.heappush(queue, (new_cost, next_point))
 
     grid["searched_counts"].append(len(finished))
-    
+
     if target not in finished:
         return None
-    
+
     return cost_at
 
 
@@ -120,7 +123,7 @@ def available_moves(grid, point, net_name, pins_to_avoid):
 
         if dlayer == 0:
             # a wire step, must follow the layer's direction
-            moving_horizontally = (dx != 0)
+            moving_horizontally = dx != 0
             if moving_horizontally != _is_horizontal[layer]:
                 continue
 
@@ -155,11 +158,11 @@ def is_valid_move(grid, point, net_name, pins_to_avoid):
     # the point must not belong to another net
     if point in grid["used_by"] and grid["used_by"][point] != net_name:
         return False
-    
+
     # no other net's pin, even if that net is not routed yet
     if point in grid["pin_of"] and grid["pin_of"][point] != net_name:
         return False
-    
+
     return True
 
 
@@ -174,7 +177,7 @@ def is_valid_via(grid, x, y, cut, net_name):
             if neighbour in grid["via_used_by"]:
                 if grid["via_used_by"][neighbour] != net_name:
                     return False
-    
+
     return True
 
 
@@ -185,8 +188,13 @@ def trace_back(grid, cost_at, target, net_name, pins_to_avoid):
     while cost_at[current] != 0:
         found = False
 
-        for next_point, step_cost in available_moves(grid, current, net_name, pins_to_avoid):
-            if next_point in cost_at and cost_at[next_point] + step_cost == cost_at[current]:
+        for next_point, step_cost in available_moves(
+            grid, current, net_name, pins_to_avoid
+        ):
+            if (
+                next_point in cost_at
+                and cost_at[next_point] + step_cost == cost_at[current]
+            ):
                 current = next_point
                 found = True
                 break
@@ -194,7 +202,7 @@ def trace_back(grid, cost_at, target, net_name, pins_to_avoid):
         path.append(current)
 
     path.reverse()
-    
+
     return path
 
 
@@ -211,4 +219,3 @@ def save_net(grid, net_name, branches):
                     cut = min(layer, previous_layer)
 
                     grid["via_used_by"][(x, y, cut)] = net_name
-
