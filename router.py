@@ -15,8 +15,9 @@ def route_all_nets(width, height, via_cost, blocked_points, nets):
                 error = "could not route net " + net_name
                 return routes, error
             
-            # TODO: should add net to grid in order to block the points used by this net for the next nets
-            # left for later as I'm testing on a single net for now
+            # add net to grid in order to block the points used by this net for the next nets
+            # Now checkpoint passed, currently adding support for multi-net routing
+            save_net(grid, net_name, branches)
     
             routes[net_name] = branches
     
@@ -195,4 +196,19 @@ def trace_back(grid, cost_at, target, net_name, pins_to_avoid):
     path.reverse()
     
     return path
+
+
+def save_net(grid, net_name, branches):
+    for branch in branches:
+        for i in range(len(branch)):
+            x, y, layer = branch[i]
+            grid["used_by"][branch[i]] = net_name
+
+            if i > 0:
+                previous_layer = branch[i - 1][2]
+
+                if previous_layer != layer:
+                    cut = min(layer, previous_layer)
+
+                    grid["via_used_by"][(x, y, cut)] = net_name
 
