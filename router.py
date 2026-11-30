@@ -1,20 +1,64 @@
 import heapq
+import time
 
 
 def route_all_nets(width, height, via_cost, blocked_points, nets):
+    # for multi-net routing, we need to try different orders of routing the nets (rip up and reroute)
+    order = []
+    for net_name, pins in nets:
+        order.append(net_name)
+
+    # maximum run time 120 as specified
+    start_time = time.time()
+
+    tried_orders = []
+    rip_ups = 0
+    while time.time() - start_time <= 120:
+        # fixed logical error: list(order) instead of order, without the list(), order was being modified in place, hence not actually saving the tried order
+        tried_orders.append(list(order))
+
+        # (re)route
+        routes, failed_net = route_in_order(
+            width, height, via_cost, blocked_points, nets, order
+        )
+        if failed_net is None:
+            # just collecting stats for final reporting
+            stats = {"order": order, "rip_ups": rip_ups}
+
+            return routes, stats, None
+
+        # rip-up
+        # move the failed net to the front and try again
+        rip_ups += 1
+        order.remove(failed_net)
+        order.insert(0, failed_net)
+
+        # break circular loops of trying the same order again
+        if order in tried_orders:
+            break
+
+    error = "could not route all nets, last failed net: " + failed_net
+
+    return None, None, error
+
+
+def route_in_order(width, height, via_cost, blocked_points, nets, order):
     # create the grid and initialize it with blocked points and pins
     # this grid will be used for routing all nets
     # updated after each net is routed to include the new branches as blocked points
     grid = make_grid(width, height, via_cost, blocked_points, nets)
 
+    pins_of_net = {}
+    for net_name, pins in nets:
+        pins_of_net[net_name] = pins
+
     # route nets one by one, updating the grid after each net is routed
     routes = {}
-    for net_name, pins in nets:
-        branches = route_net(grid, net_name, pins)
+    for net_name in order:
+        branches = route_net(grid, net_name, pins_of_net[net_name])
 
         if branches is None:
-            error = "could not route net " + net_name
-            return routes, error
+            return None, net_name
 
         # add net to grid in order to block the points used by this net for the next nets
         # Now checkpoint passed, currently adding support for multi-net routing

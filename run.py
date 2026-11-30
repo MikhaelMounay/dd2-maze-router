@@ -59,7 +59,7 @@ def route_command(file_name):
     width, height, via_cost, blocked_points, nets = read_input(file_name)
 
     # do the routing
-    routes, error = route_all_nets(width, height, via_cost, blocked_points, nets)
+    routes, stats, error = route_all_nets(width, height, via_cost, blocked_points, nets)
     if error:
         print(error, file=sys.stderr)
         sys.exit(1)
