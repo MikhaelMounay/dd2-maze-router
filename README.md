@@ -22,7 +22,7 @@ python grade.py maze --sub .
 
 ## Status
 - [x] core cases (open, block, tree)
-- [ ] block routed nets for later nets (save_net)
-- [ ] rip-up and re-route (multi, bus)
+- [x] block routed nets for later nets (save_net)
+- [x] rip-up and re-route (multi, bus)
 - [ ] draw
 - [ ] experiments/
