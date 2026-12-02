@@ -65,6 +65,50 @@ def route_command(file_name):
         print(error, file=sys.stderr)
         sys.exit(1)
 
+    # print stats used for reporting (out of the specified output format; printed to stderr so it doesn't make the grade.py tests to fail)
+    total_wl = 0
+    total_vias = 0
+    for net_name, _pins in nets:
+        wl, vias = count_wires_and_vias(routes[net_name])
+        total_wl += wl
+        total_vias += vias
+
+    print(
+        "order:",
+        " ".join(stats["order"]),
+        "| rip-ups:",
+        stats["rip_ups"],
+        file=sys.stderr,
+    )
+    print(
+        "total cost:",
+        total_wl + via_cost * total_vias,
+        "| WL:",
+        total_wl,
+        "| vias:",
+        total_vias,
+        "| via cost:",
+        via_cost,
+        file=sys.stderr,
+    )
+
+    print(
+        "points searched per branch (grid has",
+        width * height * 3,
+        "points):",
+        file=sys.stderr,
+    )
+    branch_number = {}
+    for net_name, expanded, labelled in stats["searched_counts"]:
+        if net_name not in branch_number:
+            branch_number[net_name] = 0
+        branch_number[net_name] += 1
+        print(
+            "  %s branch %d: expanded %d, labelled %d"
+            % (net_name, branch_number[net_name], expanded, labelled),
+            file=sys.stderr,
+        )
+
     # print the results in the format specified
     for net_name, _pins in nets:
         branches = routes[net_name]

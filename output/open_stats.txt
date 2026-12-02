@@ -1,0 +1,4 @@
+order: A | rip-ups: 0
+total cost: 14 | WL: 8 | vias: 2 | via cost: 3
+points searched per branch (grid has 144 points):
+  A branch 1: expanded 135, labelled 144

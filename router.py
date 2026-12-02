@@ -18,12 +18,16 @@ def route_all_nets(width, height, via_cost, blocked_points, nets):
         tried_orders.append(list(order))
 
         # (re)route
-        routes, failed_net = route_in_order(
+        routes, failed_net, searched_counts = route_in_order(
             width, height, via_cost, blocked_points, nets, order
         )
         if failed_net is None:
             # just collecting stats for final reporting
-            stats = {"order": order, "rip_ups": rip_ups}
+            stats = {
+                "order": order,
+                "rip_ups": rip_ups,
+                "searched_counts": searched_counts,
+            }
 
             return routes, stats, None
 
@@ -58,7 +62,7 @@ def route_in_order(width, height, via_cost, blocked_points, nets, order):
         branches = route_net(grid, net_name, pins_of_net[net_name])
 
         if branches is None:
-            return None, net_name
+            return None, net_name, grid["searched_counts"]
 
         # add net to grid in order to block the points used by this net for the next nets
         # Now checkpoint passed, currently adding support for multi-net routing
@@ -66,7 +70,7 @@ def route_in_order(width, height, via_cost, blocked_points, nets, order):
 
         routes[net_name] = branches
 
-    return routes, None
+    return routes, None, grid["searched_counts"]
 
 
 def make_grid(width, height, via_cost, blocked_points, nets):
@@ -145,7 +149,7 @@ def lees_algorithm(grid, net_name, tree, target, pins_to_avoid):
                 cost_at[next_point] = new_cost
                 heapq.heappush(queue, (new_cost, next_point))
 
-    grid["searched_counts"].append(len(finished))
+    grid["searched_counts"].append((net_name, len(finished), len(cost_at)))
 
     if target not in finished:
         return None
@@ -211,6 +215,9 @@ def is_valid_move(grid, point, net_name, pins_to_avoid):
 
 
 def is_valid_via(grid, x, y, cut, net_name):
+    # just for reporting: trying turning off DR3
+    # return True
+
     # no via of another net to be a neighbor of this via
     _neighbor_directions = [-1, 0, 1]
 
