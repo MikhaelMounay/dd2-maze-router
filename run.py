@@ -1,5 +1,6 @@
 import sys
 from router import route_all_nets
+from draw import make_svg
 
 
 def read_input(file_name):
@@ -95,6 +96,35 @@ def count_wires_and_vias(branches):
     return wirelength, vias
 
 
+def draw_command(input_file, routes_file):
+    width, height, via_cost, blocked_points, nets = read_input(input_file)
+    routes = read_routes(routes_file)
+    print(make_svg(width, height, blocked_points, nets, routes))
+
+
+def read_routes(file_name):
+    # reads a file in the route output format: net name -> list of branches
+    routes = {}
+    with open(file_name, encoding="utf-8-sig") as file:
+        for line in file:
+            words = line.split()
+            if len(words) == 0:
+                continue
+
+            if words[0] == "NET":
+                net_name = words[1]
+                routes[net_name] = []
+            elif words[0] == "BRANCH":
+                routes[net_name].append([])
+            elif words[0] == "END" or words[0] == "WL":
+                continue
+            else:
+                x, y, layer = int(words[0]), int(words[1]), int(words[2])
+                routes[net_name][-1].append((x, y, layer))
+
+    return routes
+
+
 def main():
     # CLI arguments
     # route
@@ -102,9 +132,7 @@ def main():
         route_command(sys.argv[2])
     # draw
     elif len(sys.argv) == 4 and sys.argv[1] == "draw":
-        # not implemented yet, but we will call draw_command() with the two arguments
-        # sys.argv[2], sys.argv[3]
-        print("draw command not implemented yet")
+        draw_command(sys.argv[2], sys.argv[3])
     # invalid usage
     else:
         print("usage:", file=sys.stderr)
