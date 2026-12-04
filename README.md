@@ -35,9 +35,6 @@ python run_experiments.py
 
 Results are saved in `experiments/results/<variant>/`.
 
-## Status
-- [x] core cases (open, block, tree)
-- [x] block routed nets for later nets (save_net)
-- [x] rip-up and re-route (multi, bus)
-- [x] draw
-- [x] experiments/
+## Reports
+- `slides.pdf`: full deck (problem, solution, alternatives study, and results and analysis based on bus.txt test case)
+- `presentation.pdf`: 10-minute presentation deck
