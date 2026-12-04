@@ -1,0 +1,7 @@
+variant: short_first
+order: A | rip-ups: 0
+total cost: 14 | WL: 8 | vias: 2 | via cost: 3
+time: 0.001 s
+points searched in all attempts: expanded 135, labelled 144
+points searched per branch (grid has 144 points):
+  A branch 1: expanded 135, labelled 144

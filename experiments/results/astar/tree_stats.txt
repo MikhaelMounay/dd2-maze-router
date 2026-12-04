@@ -1,0 +1,9 @@
+variant: astar
+order: T | rip-ups: 0
+total cost: 20 | WL: 16 | vias: 2 | via cost: 2
+time: 0.000 s
+points searched in all attempts: expanded 37, labelled 100
+points searched per branch (grid has 240 points):
+  T branch 1: expanded 8, labelled 16
+  T branch 2: expanded 26, labelled 64
+  T branch 3: expanded 3, labelled 20

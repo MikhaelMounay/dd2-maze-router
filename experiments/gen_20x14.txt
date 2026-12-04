@@ -1,0 +1,14 @@
+# generated: 20 x 14, 8 nets, seed 1
+.grid 20 14
+.via_cost 2
+.block 2 18 12 18 13
+.block 1 15 12 16 13
+.block * 6 1 7 1
+.net N1 13 9 9 12 13 8 10 10
+.net N2 0 0 3 3
+.net N3 11 3 10 6
+.net N4 0 6 4 3 4 8
+.net N5 9 4 12 8
+.net N6 18 13 19 10 15 11 14 13
+.net N7 5 2 9 1 1 1 9 6
+.net N8 11 13 12 9

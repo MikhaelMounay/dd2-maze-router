@@ -1,0 +1,9 @@
+variant: mst_pins
+order: T | rip-ups: 0
+total cost: 20 | WL: 16 | vias: 2 | via cost: 2
+time: 0.001 s
+points searched in all attempts: expanded 338, labelled 452
+points searched per branch (grid has 240 points):
+  T branch 1: expanded 64, labelled 92
+  T branch 2: expanded 186, labelled 212
+  T branch 3: expanded 88, labelled 148

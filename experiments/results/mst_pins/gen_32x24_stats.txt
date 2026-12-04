@@ -1,0 +1,35 @@
+variant: mst_pins
+order: N18 N13 N1 N2 N3 N4 N5 N6 N7 N8 N9 N10 N11 N12 N14 N15 N16 N17 N19 N20 N21 | rip-ups: 2
+total cost: 325 | WL: 221 | vias: 52 | via cost: 2
+time: 0.103 s
+points searched in all attempts: expanded 25655, labelled 31732
+points searched per branch (grid has 2304 points):
+  N18 branch 1: expanded 304, labelled 432
+  N13 branch 1: expanded 737, labelled 881
+  N1 branch 1: expanded 200, labelled 289
+  N1 branch 2: expanded 419, labelled 479
+  N2 branch 1: expanded 364, labelled 465
+  N2 branch 2: expanded 92, labelled 150
+  N3 branch 1: expanded 192, labelled 279
+  N3 branch 2: expanded 456, labelled 537
+  N4 branch 1: expanded 238, labelled 339
+  N4 branch 2: expanded 589, labelled 727
+  N5 branch 1: expanded 626, labelled 741
+  N6 branch 1: expanded 155, labelled 195
+  N7 branch 1: expanded 184, labelled 256
+  N8 branch 1: expanded 101, labelled 134
+  N9 branch 1: expanded 687, labelled 867
+  N10 branch 1: expanded 208, labelled 264
+  N11 branch 1: expanded 183, labelled 263
+  N12 branch 1: expanded 74, labelled 140
+  N12 branch 2: expanded 336, labelled 433
+  N14 branch 1: expanded 37, labelled 79
+  N14 branch 2: expanded 84, labelled 156
+  N14 branch 3: expanded 515, labelled 632
+  N15 branch 1: expanded 21, labelled 41
+  N15 branch 2: expanded 599, labelled 710
+  N16 branch 1: expanded 317, labelled 399
+  N17 branch 1: expanded 68, labelled 100
+  N19 branch 1: expanded 240, labelled 319
+  N20 branch 1: expanded 540, labelled 629
+  N21 branch 1: expanded 253, labelled 337

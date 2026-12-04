@@ -1,0 +1,17 @@
+== maze full cases only  submission: D:\DD2_Project_2\dd2-maze-router\experiments
+
+-- full cases
+PASS  gen_10x8  -- total cost 21 (WL + 2 x vias), reference 1000000, bound 1150000.00
+PASS  gen_16x12  -- total cost 59 (WL + 2 x vias), reference 1000000, bound 1150000.00
+PASS  gen_20x14  -- total cost 133 (WL + 2 x vias), reference 1000000, bound 1150000.00
+PASS  gen_26x18  -- total cost 197 (WL + 2 x vias), reference 1000000, bound 1150000.00
+PASS  gen_32x24  -- total cost 325 (WL + 2 x vias), reference 1000000, bound 1150000.00
+PASS  gen_40x30  -- total cost 859 (WL + 2 x vias), reference 1000000, bound 1150000.00
+
+Automatic score (slides and presentation 15, GitHub history 10 and the interview 15 are marked by hand;
+ the intermediate checkpoint's 10 come from a run of --only core on November 26):
+  full cases              6/6   30.0 / 30
+  visualization           0/0    0.0 / 10  (no cases run here; left out of the total)
+  total                         30.0 / 30
+
+maze full cases only: 6/6 passed

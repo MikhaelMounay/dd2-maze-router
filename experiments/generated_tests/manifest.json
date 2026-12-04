@@ -1,0 +1,49 @@
+{
+ "maze": {
+  "core": [],
+  "full": [
+   {
+    "id": "gen_10x8",
+    "input": "../../gen_10x8.txt",
+    "hidden": false,
+    "check": "route_bound",
+    "expected": "expected/gen_10x8.json"
+   },
+   {
+    "id": "gen_16x12",
+    "input": "../../gen_16x12.txt",
+    "hidden": false,
+    "check": "route_bound",
+    "expected": "expected/gen_16x12.json"
+   },
+   {
+    "id": "gen_20x14",
+    "input": "../../gen_20x14.txt",
+    "hidden": false,
+    "check": "route_bound",
+    "expected": "expected/gen_20x14.json"
+   },
+   {
+    "id": "gen_26x18",
+    "input": "../../gen_26x18.txt",
+    "hidden": false,
+    "check": "route_bound",
+    "expected": "expected/gen_26x18.json"
+   },
+   {
+    "id": "gen_32x24",
+    "input": "../../gen_32x24.txt",
+    "hidden": false,
+    "check": "route_bound",
+    "expected": "expected/gen_32x24.json"
+   },
+   {
+    "id": "gen_40x30",
+    "input": "../../gen_40x30.txt",
+    "hidden": false,
+    "check": "route_bound",
+    "expected": "expected/gen_40x30.json"
+   }
+  ]
+ }
+}

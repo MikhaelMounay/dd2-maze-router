@@ -1,0 +1,33 @@
+# generated: 32 x 24, 21 nets, seed 2
+.grid 32 24
+.via_cost 2
+.block 1 2 2 3 2
+.block 3 8 19 8 19
+.block 2 13 20 14 21
+.block * 16 8 16 8
+.block 3 14 10 15 11
+.block 2 17 5 17 5
+.block 1 5 10 5 10
+.block 3 16 21 16 22
+.block * 23 16 24 17
+.net N1 28 5 31 11 30 2
+.net N2 30 9 31 17 28 16
+.net N3 4 10 3 5 12 6
+.net N4 15 6 8 11 18 9
+.net N5 15 21 7 15
+.net N6 4 0 7 0
+.net N7 10 23 3 22
+.net N8 2 0 3 6
+.net N9 16 12 12 19
+.net N10 5 21 7 16
+.net N11 28 4 30 0
+.net N12 26 20 18 16 19 20
+.net N13 8 5 5 0
+.net N14 14 16 13 22 8 16 8 15
+.net N15 16 21 21 21 24 13
+.net N16 2 12 7 9
+.net N17 5 7 0 2
+.net N18 11 7 6 5
+.net N19 29 14 30 18
+.net N20 13 23 21 15
+.net N21 26 16 23 11

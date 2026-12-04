@@ -1,0 +1,35 @@
+variant: astar
+order: N18 N13 N1 N2 N3 N4 N5 N6 N7 N8 N9 N10 N11 N12 N14 N15 N16 N17 N19 N20 N21 | rip-ups: 2
+total cost: 331 | WL: 227 | vias: 52 | via cost: 2
+time: 0.031 s
+points searched in all attempts: expanded 5691, labelled 7804
+points searched per branch (grid has 2304 points):
+  N18 branch 1: expanded 29, labelled 67
+  N13 branch 1: expanded 104, labelled 148
+  N1 branch 1: expanded 36, labelled 93
+  N1 branch 2: expanded 7, labelled 26
+  N2 branch 1: expanded 22, labelled 58
+  N2 branch 2: expanded 4, labelled 18
+  N3 branch 1: expanded 16, labelled 41
+  N3 branch 2: expanded 10, labelled 21
+  N4 branch 1: expanded 29, labelled 67
+  N4 branch 2: expanded 5, labelled 23
+  N5 branch 1: expanded 66, labelled 164
+  N6 branch 1: expanded 30, labelled 47
+  N7 branch 1: expanded 32, labelled 58
+  N8 branch 1: expanded 11, labelled 25
+  N9 branch 1: expanded 23, labelled 57
+  N10 branch 1: expanded 11, labelled 25
+  N11 branch 1: expanded 9, labelled 19
+  N12 branch 1: expanded 44, labelled 108
+  N12 branch 2: expanded 4, labelled 20
+  N14 branch 1: expanded 27, labelled 63
+  N14 branch 2: expanded 7, labelled 23
+  N14 branch 3: expanded 6, labelled 27
+  N15 branch 1: expanded 6, labelled 10
+  N15 branch 2: expanded 23, labelled 55
+  N16 branch 1: expanded 34, labelled 76
+  N17 branch 1: expanded 13, labelled 26
+  N19 branch 1: expanded 24, labelled 53
+  N20 branch 1: expanded 54, labelled 116
+  N21 branch 1: expanded 18, labelled 45

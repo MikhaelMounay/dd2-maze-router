@@ -250,6 +250,9 @@ def trace_back(grid, cost_at, target, net_name, pins_to_avoid):
                 found = True
                 break
 
+        if not found:
+            raise RuntimeError("trace-back got stuck at " + str(current))
+
         path.append(current)
 
     path.reverse()

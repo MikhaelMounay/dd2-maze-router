@@ -1,0 +1,11 @@
+variant: short_first
+order: N2 N1 | rip-ups: 0
+total cost: 21 | WL: 13 | vias: 4 | via cost: 2
+time: 0.002 s
+points searched in all attempts: expanded 191, labelled 291
+points searched per branch (grid has 240 points):
+  N2 branch 1: expanded 16, labelled 26
+  N2 branch 2: expanded 24, labelled 39
+  N1 branch 1: expanded 6, labelled 12
+  N1 branch 2: expanded 12, labelled 28
+  N1 branch 3: expanded 133, labelled 186

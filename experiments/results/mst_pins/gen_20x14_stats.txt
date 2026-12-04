@@ -1,0 +1,21 @@
+variant: mst_pins
+order: N1 N2 N3 N4 N5 N6 N7 N8 | rip-ups: 0
+total cost: 133 | WL: 77 | vias: 28 | via cost: 2
+time: 0.012 s
+points searched in all attempts: expanded 2445, labelled 3282
+points searched per branch (grid has 840 points):
+  N1 branch 1: expanded 18, labelled 44
+  N1 branch 2: expanded 92, labelled 150
+  N1 branch 3: expanded 219, labelled 298
+  N2 branch 1: expanded 89, labelled 121
+  N3 branch 1: expanded 131, labelled 209
+  N4 branch 1: expanded 148, labelled 205
+  N4 branch 2: expanded 239, labelled 308
+  N5 branch 1: expanded 271, labelled 368
+  N6 branch 1: expanded 41, labelled 65
+  N6 branch 2: expanded 196, labelled 237
+  N6 branch 3: expanded 116, labelled 145
+  N7 branch 1: expanded 103, labelled 162
+  N7 branch 2: expanded 194, labelled 257
+  N7 branch 3: expanded 211, labelled 261
+  N8 branch 1: expanded 377, labelled 452

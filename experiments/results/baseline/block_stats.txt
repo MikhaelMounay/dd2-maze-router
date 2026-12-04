@@ -1,0 +1,7 @@
+variant: baseline
+order: B | rip-ups: 0
+total cost: 15 | WL: 7 | vias: 4 | via cost: 2
+time: 0.001 s
+points searched in all attempts: expanded 159, labelled 180
+points searched per branch (grid has 210 points):
+  B branch 1: expanded 159, labelled 180

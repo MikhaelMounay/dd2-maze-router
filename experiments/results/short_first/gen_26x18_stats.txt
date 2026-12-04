@@ -1,0 +1,30 @@
+variant: short_first
+order: N13 N10 N4 N1 N7 N9 N11 N2 N3 N8 N12 N5 N6 | rip-ups: 0
+total cost: 201 | WL: 119 | vias: 41 | via cost: 2
+time: 0.029 s
+points searched in all attempts: expanded 4719, labelled 6021
+points searched per branch (grid has 1404 points):
+  N13 branch 1: expanded 46, labelled 81
+  N10 branch 1: expanded 7, labelled 14
+  N4 branch 1: expanded 78, labelled 121
+  N4 branch 2: expanded 22, labelled 46
+  N1 branch 1: expanded 108, labelled 150
+  N7 branch 1: expanded 275, labelled 344
+  N7 branch 2: expanded 36, labelled 74
+  N9 branch 1: expanded 94, labelled 125
+  N11 branch 1: expanded 301, labelled 433
+  N11 branch 2: expanded 183, labelled 282
+  N2 branch 1: expanded 47, labelled 71
+  N2 branch 2: expanded 106, labelled 131
+  N2 branch 3: expanded 137, labelled 173
+  N3 branch 1: expanded 38, labelled 70
+  N3 branch 2: expanded 181, labelled 237
+  N3 branch 3: expanded 186, labelled 268
+  N8 branch 1: expanded 150, labelled 194
+  N8 branch 2: expanded 152, labelled 217
+  N8 branch 3: expanded 78, labelled 130
+  N12 branch 1: expanded 394, labelled 470
+  N5 branch 1: expanded 1065, labelled 1130
+  N6 branch 1: expanded 65, labelled 110
+  N6 branch 2: expanded 777, labelled 879
+  N6 branch 3: expanded 193, labelled 271
