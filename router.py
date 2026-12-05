@@ -65,7 +65,6 @@ def route_in_order(width, height, via_cost, blocked_points, nets, order):
             return None, net_name, grid["searched_counts"]
 
         # add net to grid in order to block the points used by this net for the next nets
-        # Now checkpoint passed, currently adding support for multi-net routing
         save_net(grid, net_name, branches)
 
         routes[net_name] = branches
